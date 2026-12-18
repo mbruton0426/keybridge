@@ -2,14 +2,16 @@
 
 Archives hold many cipher keys whose ciphertexts have never been identified, and many ciphertexts whose keys are unknown. This tool helps connect the two. For a **known key**, it trains a small neural network on synthetic examples. That network then reads authentic ciphertexts written with the key, and fails visibly on ciphertexts written with other keys.
 
-The method and its evaluation are described in: *[citation to be added]* <!-- PLACEHOLDER -->
+**Trained models:** [huggingface.co/mbruton/keybridge-models](https://huggingface.co/mbruton/keybridge-models) · **Python package:** [pypi.org/project/keybridge](https://pypi.org/project/keybridge/) (`pip install keybridge`)
+
+The method and its evaluation are described in a paper currently under review; the reference will be added here on publication.
 
 ## Three ways to use it
 
 | | What it does | Where it runs |
 |-|--------------|---------------|
 | **① Train a model for your key** | You provide a key and plaintext in the cipher's language; you get a trained model and, optionally, a draft decryption of your transcription. | [Open in Colab](https://colab.research.google.com/github/mbruton0426/keybridge/blob/main/notebooks/1_train_your_own_model.ipynb) · [Guide](https://github.com/mbruton0426/keybridge/blob/main/docs/TRAINING_GUIDE.md) |
-| **② Read or scan a ciphertext** | Runs your transcription through one model, or all models in the shared collection. Ranks which keys it fits and which language the result reads like. | [Open in Colab](https://colab.research.google.com/github/mbruton0426/keybridge/blob/main/notebooks/2_read_or_scan_a_ciphertext.ipynb) · [Guide](https://github.com/mbruton0426/keybridge/blob/main/docs/READING_AND_SCANNING_GUIDE.md) |
+| **② Read or scan a ciphertext** | Runs your transcription through one model, or all models in the [shared collection](https://huggingface.co/mbruton/keybridge-models). Ranks which keys it fits and which language the result reads like. | [Open in Colab](https://colab.research.google.com/github/mbruton0426/keybridge/blob/main/notebooks/2_read_or_scan_a_ciphertext.ipynb) · [Guide](https://github.com/mbruton0426/keybridge/blob/main/docs/READING_AND_SCANNING_GUIDE.md) |
 | **Local version** | The same as ① and ② from the command line, entirely on your own computer. It can run fully offline. | [Install and use](https://github.com/mbruton0426/keybridge/blob/main/docs/LOCAL_INSTALL.md) |
 
 The Colab notebooks need only a Google account and a web browser. Nothing has to be installed, and no code has to be written. Keys and transcriptions are simple text files in one standard format (symbols separated by spaces): see **[Key file format](https://github.com/mbruton0426/keybridge/blob/main/docs/KEY_FORMAT.md)** and **[Transcription format](https://github.com/mbruton0426/keybridge/blob/main/docs/TRANSCRIPTION_FORMAT.md)**.
